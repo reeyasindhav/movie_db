@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Account - IMDb</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ea2a33", // IMDb Red accent for actions
+                        "imdb-yellow": "#f5c518", // Classic IMDb Yellow for logo
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1f1f1f",
+                        "card-dark": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(234, 42, 51, 0.1)',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display antialiased text-[#1b0e0e] dark:text-gray-100 transition-colors duration-300">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-card-dark transition-colors duration-300">
+<div class="layout-content-container flex max-w-[960px] mx-auto w-full items-center justify-between">
+<!-- Logo Area -->
+<a class="flex items-center gap-2 group" href="#">
+<div class="h-8 px-2 bg-imdb-yellow rounded text-black font-black text-xl tracking-tighter leading-8 select-none">IMDb</div>
+</a>
+<!-- Login Link -->
+<a class="hidden sm:flex items-center gap-2 text-sm font-bold text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+<span>Sign In</span>
+<span class="material-symbols-outlined text-lg">login</span>
+</a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex items-center justify-center py-10 px-4 sm:px-6">
+<div class="w-full max-w-[440px] flex flex-col gap-6">
+<!-- Form Card -->
+<div class="bg-white dark:bg-card-dark rounded-xl shadow-soft dark:shadow-none border border-gray-200 dark:border-gray-800 overflow-hidden transition-colors duration-300">
+<div class="p-8">
+<h1 class="text-3xl font-bold mb-8 text-[#1b0e0e] dark:text-white tracking-tight">Create account</h1>
+<form class="flex flex-col gap-5">
+<!-- Name Field -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#1b0e0e] dark:text-gray-300" for="name">Your name</label>
+<input class="w-full h-11 px-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#1a1a1a] text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-gray-400 dark:text-white dark:focus:border-primary" id="name" placeholder="First and last name" type="text"/>
+</div>
+<!-- Email Field -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#1b0e0e] dark:text-gray-300" for="email">Email</label>
+<input class="w-full h-11 px-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#1a1a1a] text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-gray-400 dark:text-white dark:focus:border-primary" id="email" placeholder="Enter your email" type="email"/>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#1b0e0e] dark:text-gray-300" for="password">Password</label>
+<div class="relative group/pass">
+<input class="w-full h-11 px-3 pr-10 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#1a1a1a] text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-gray-400 dark:text-white dark:focus:border-primary" id="password" placeholder="At least 8 characters" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+<div class="flex items-start gap-1.5 mt-1 text-xs text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-[14px] leading-4">info</span>
+<span>Passwords must be at least 8 characters.</span>
+</div>
+</div>
+<!-- Confirm Password Field -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#1b0e0e] dark:text-gray-300" for="confirm-password">Re-enter password</label>
+<input class="w-full h-11 px-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#1a1a1a] text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-gray-400 dark:text-white dark:focus:border-primary" id="confirm-password" type="password"/>
+</div>
+<!-- Submit Button -->
+<button class="mt-2 w-full h-11 bg-primary hover:bg-red-600 text-white text-sm font-bold rounded shadow-sm hover:shadow-md transition-all flex items-center justify-center tracking-wide" type="button">
+                            Create your IMDb account
+                        </button>
+<!-- Terms & Conditions -->
+<p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                            By creating an account, you agree to the <a class="text-blue-600 dark:text-blue-400 hover:underline" href="#">Conditions of Use</a> and <a class="text-blue-600 dark:text-blue-400 hover:underline" href="#">Privacy Notice</a>.
+                        </p>
+<!-- Divider -->
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+<span class="flex-shrink-0 mx-4 text-xs font-medium text-gray-400 uppercase tracking-wider">or</span>
+<div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+</div>
+<!-- Already have account -->
+<div class="flex flex-col gap-4">
+<p class="text-sm text-gray-600 dark:text-gray-300">
+                                Already have an account? <a class="text-blue-600 dark:text-blue-400 font-bold hover:underline hover:text-primary transition-colors" href="#">Sign-In</a>
+</p>
+<!-- Social Options (Optional modern touch) -->
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 h-10 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-[#222] hover:bg-gray-50 dark:hover:bg-[#333] transition-colors" type="button">
+<img alt="Google G Logo" class="w-4 h-4" data-alt="Google logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNknZcGN-5kGnb3AoDEe89OahXAx7aE7idW9F3R5EzGbsNOLmBHEGErbORUvrV8UTemma9MLoNR0kqsj9R4uyJ_mny9QCkXngR5tEVLfm6YqV1pxhdnJc36X8dz6SyNyk-uQ99qBuUxbxb1xqNXQUZ2DFY_zndTkMk31A3m4k-Qo_or4M7brDIoh1fQkscKogFDZFV0utPdlr5HQWVteFZv_GoQllONZXkd0KbKZqroJ6xYd7WjS9-p6wpy3BOC4rHK-QZpTk486o"/>
+<span class="text-sm font-medium text-gray-600 dark:text-gray-300">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 h-10 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-[#222] hover:bg-gray-50 dark:hover:bg-[#333] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-black dark:text-white">star</span>
+<span class="text-sm font-medium text-gray-600 dark:text-gray-300">Apple</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+<!-- Bottom accent bar -->
+<div class="h-1.5 w-full bg-gradient-to-r from-black/5 via-black/10 to-black/5 dark:from-white/5 dark:via-white/10 dark:to-white/5"></div>
+</div>
+<p class="text-center text-xs text-gray-500 dark:text-gray-500">
+                © 1996-2024, IMDb.com, Inc. or its affiliates
+            </p>
+</div>
+</main>
+</body></html>

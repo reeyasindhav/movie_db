@@ -1,0 +1,30 @@
+# ---------- Frontend (Next.js / React) ----------
+node_modules/
+.next/
+out/
+dist/
+build/
+.env
+.env.local
+.env.production
+
+# ---------- Backend (Python / FastAPI / Django) ----------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.venv/
+env/
+.env.*
+*.log
+
+# ---------- OS / Editor ----------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---------- Git ----------
+*.swp

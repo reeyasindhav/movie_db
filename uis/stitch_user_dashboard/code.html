@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Dashboard - MovieDB</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ea2a33",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1a0b0b", // Adjusted slightly darker for better contrast
+                        "surface-dark": "#2a1515",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#1b0e0e] dark:text-[#fcf8f8] font-display antialiased min-h-screen flex flex-col">
+<!-- Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-[#e7d0d1] dark:border-[#3a2020] bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md">
+<div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 gap-4">
+<!-- Logo & Branding -->
+<div class="flex items-center gap-2 flex-shrink-0">
+<div class="text-primary">
+<span class="material-symbols-outlined !text-3xl">movie_filter</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight hidden sm:block">MovieDB</h1>
+</div>
+<!-- Search Bar -->
+<div class="flex-1 max-w-lg mx-4">
+<label class="relative flex w-full items-center">
+<div class="absolute left-3 text-[#994d51] dark:text-[#ea2a33]">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg border-none bg-[#f3e7e8] dark:bg-[#2a1515] text-sm focus:ring-2 focus:ring-primary placeholder:text-[#994d51]/70 dark:placeholder:text-[#ea2a33]/50 transition-all" placeholder="Search movies, TV, celebs..." type="text"/>
+</label>
+</div>
+<!-- Right Nav -->
+<div class="flex items-center gap-4 sm:gap-6 text-sm font-medium">
+<nav class="hidden md:flex items-center gap-6 text-[#1b0e0e]/80 dark:text-[#fcf8f8]/80">
+<a class="hover:text-primary transition-colors" href="#">Movies</a>
+<a class="hover:text-primary transition-colors" href="#">TV Shows</a>
+<a class="hover:text-primary transition-colors" href="#">Celebs</a>
+<a class="hover:text-primary transition-colors text-primary font-bold" href="#">Watchlist</a>
+</nav>
+<div class="flex items-center gap-3 pl-3 border-l border-[#e7d0d1] dark:border-[#3a2020]">
+<button class="relative p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 size-2 rounded-full bg-primary border-2 border-white dark:border-[#1a0b0b]"></span>
+</button>
+<div class="size-9 rounded-full bg-cover bg-center border-2 border-[#f3e7e8] dark:border-[#3a2020]" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA2hRPUrkV7FQGjZcs03Nlp8JQGSOkb8u6FIzXt7KxIfWYePjHRVi2HDS6YJCHdHTpWeSTgSfhHSSGV70A25BM3ca2iUfWZ6jBz3_yYuc2ZevUlmnw6Kqvi5eIzNghYkrYsov6-yQmdgOHNlPhha-UiNj78m-__BQsjecWeGjAvDcKKkPBbxny9rNzq9tM7hbzIZEAL3u-3JGGzQPYllQMtH5so4Xo1Hg8i9qB2yPC9LTVR7phpxjg399kt5yjLU0AUexVLzcN75Uw');"></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Profile Header Area -->
+<section class="mb-10">
+<div class="flex flex-col md:flex-row gap-6 items-start md:items-end justify-between pb-6 border-b border-[#e7d0d1] dark:border-[#3a2020]">
+<div class="flex gap-5 items-center">
+<div class="size-24 md:size-32 rounded-full bg-cover bg-center border-4 border-[#f3e7e8] dark:border-[#2a1515] shadow-lg" data-alt="Profile picture of Alex Cinephile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAwkNYThGI8JWhylIe-kP-jEURFcmenaFGdv8Vx3Nrb34TQDBDIj4HWrvXIOu01x7lbrV9M87JeQnrS2kmF3tX0FCJ_Sf4IjE-DN2XIfXR32uP87R5cy1QIcGQmAqYTlxNWqKwXc7i4NPCdm1HEQpmQ9k4VzEIkdgHgsVMzfPusUUeDMnU42yEckIpcddjb8c0dkLRkuaUpvM6ExnavDLbRmjfaLYEmju4ezmO9HNoHscFK3qd6UXWgK4a58lgc7QZoxOGWDYMbAdw');"></div>
+<div class="flex flex-col gap-1">
+<h2 class="text-3xl md:text-4xl font-bold tracking-tight">Alex Cinephile</h2>
+<p class="text-[#994d51] dark:text-[#ea2a33] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">verified</span> Top Contributor
+                        </p>
+<p class="text-sm opacity-70">San Francisco, CA • Member since 2018</p>
+</div>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex-1 md:flex-none h-10 px-4 rounded-lg bg-[#f3e7e8] dark:bg-[#2a1515] hover:bg-[#e7d0d1] dark:hover:bg-[#3a2020] text-sm font-bold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">edit</span>
+                        Edit Profile
+                    </button>
+<button class="flex-1 md:flex-none h-10 px-4 rounded-lg bg-primary hover:bg-red-600 text-white text-sm font-bold transition-colors shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">settings</span>
+                        Settings
+                    </button>
+</div>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+<div class="bg-white dark:bg-[#2a1515] p-4 rounded-xl border border-[#e7d0d1] dark:border-[#3a2020] shadow-sm">
+<p class="text-3xl font-bold text-primary">542</p>
+<p class="text-xs uppercase tracking-wider font-semibold opacity-60 mt-1">Ratings</p>
+</div>
+<div class="bg-white dark:bg-[#2a1515] p-4 rounded-xl border border-[#e7d0d1] dark:border-[#3a2020] shadow-sm">
+<p class="text-3xl font-bold text-primary">128</p>
+<p class="text-xs uppercase tracking-wider font-semibold opacity-60 mt-1">Reviews</p>
+</div>
+<div class="bg-white dark:bg-[#2a1515] p-4 rounded-xl border border-[#e7d0d1] dark:border-[#3a2020] shadow-sm">
+<p class="text-3xl font-bold text-primary">45</p>
+<p class="text-xs uppercase tracking-wider font-semibold opacity-60 mt-1">Lists</p>
+</div>
+<div class="bg-white dark:bg-[#2a1515] p-4 rounded-xl border border-[#e7d0d1] dark:border-[#3a2020] shadow-sm">
+<p class="text-3xl font-bold text-primary">12</p>
+<p class="text-xs uppercase tracking-wider font-semibold opacity-60 mt-1">Badges</p>
+</div>
+</div>
+</section>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Content -->
+<div class="lg:col-span-2 flex flex-col gap-10">
+<!-- Watchlist Section -->
+<div>
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<div class="h-6 w-1 bg-primary rounded-full"></div>
+<h3 class="text-xl font-bold">Your Watchlist</h3>
+</div>
+<a class="text-sm text-primary font-semibold hover:underline" href="#">View All (42)</a>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+<!-- Movie Card 1 -->
+<div class="group relative rounded-lg overflow-hidden bg-white dark:bg-[#2a1515] border border-[#e7d0d1] dark:border-[#3a2020] transition-transform hover:-translate-y-1 duration-300 shadow-sm hover:shadow-md">
+<div class="aspect-[2/3] w-full bg-gray-200 relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transition-transform duration-500 group-hover:scale-110" data-alt="Dark moody movie poster of a forest" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYtvzWS7WKxMyiAWcHENpWr8kFbGeynr5M6_4fWNCHxXbmRizZiLTP_jhQ9bVXRv_dmQLJv_EY_pJAPJbjLZPSkKj0vGl6SBAsYxmEU_-vFvcgfK2StQ6k_p9Jg_4JK5A1QRUBoVQaGRGchkIrsN2aeV9ZFHmMEDQI1LsuOcCBr1Mo12glMljzi-jSwSHmziC_XT6cT5DVl28IH3pTB0hodG_piYEpLhgFewU0nO1PGzK2tde-NI2vGb-Jh1hrwqkM3n0w4OGKdtY');"></div>
+<div class="absolute top-2 right-2 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400 fill-1">star</span> 8.4
+                                </div>
+</div>
+<div class="p-3">
+<h4 class="font-bold truncate" title="Dune: Part Two">Dune: Part Two</h4>
+<div class="flex justify-between items-center mt-1">
+<span class="text-xs opacity-60">2024</span>
+<button class="text-primary hover:text-red-700">
+<span class="material-symbols-outlined text-lg">bookmark_remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Movie Card 2 -->
+<div class="group relative rounded-lg overflow-hidden bg-white dark:bg-[#2a1515] border border-[#e7d0d1] dark:border-[#3a2020] transition-transform hover:-translate-y-1 duration-300 shadow-sm hover:shadow-md">
+<div class="aspect-[2/3] w-full bg-gray-200 relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transition-transform duration-500 group-hover:scale-110" data-alt="Abstract sci-fi movie poster" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZqeKvc2h4OMhqibb5th0IiBjwCvdqz70e9uoX4cEtayqY-mCkT7lszY-7lIXPjHAlyLLLBfT5977qU-G0zKFrB9fPvShUhQLsQLvl2XN3MVzTSnacZAbBICYbl8V2sIKrS7be7r0_TZIKsR_1V4ldXeHgugOh0RsnWxh9AdI1ZV5HKh0M5ePVIN8c7DOHlilvBSNDyiz50ZFRcCptkvjDVKndGCMsfgZ6KncS6DHkf-DPc7qGUIeNFnfAiOplK093TXUcX16SnlA');"></div>
+<div class="absolute top-2 right-2 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400 fill-1">star</span> 7.9
+                                </div>
+</div>
+<div class="p-3">
+<h4 class="font-bold truncate" title="Civil War">Civil War</h4>
+<div class="flex justify-between items-center mt-1">
+<span class="text-xs opacity-60">2024</span>
+<button class="text-primary hover:text-red-700">
+<span class="material-symbols-outlined text-lg">bookmark_remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Movie Card 3 -->
+<div class="group relative rounded-lg overflow-hidden bg-white dark:bg-[#2a1515] border border-[#e7d0d1] dark:border-[#3a2020] transition-transform hover:-translate-y-1 duration-300 shadow-sm hover:shadow-md">
+<div class="aspect-[2/3] w-full bg-gray-200 relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transition-transform duration-500 group-hover:scale-110" data-alt="Dramatic movie poster silhouette" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB7tE9f4IbXroZCxLT1KAhQeill-W6QESGZOPFxSsscStdKe6En7HriZm2Gli9Ph6xiVyKCeuFY40DlqKMg-2QVEKmEIOLhv2YYkrcBQKA0KgmMyi50CGs0WcOOMgAyyr5xkj7drqXlCA5nKfSIz9GfYw074fnWzaMpUmQ94l1P-i6Lu_Cb92f5A2Ymc-5BAtZ_AqKVvfJ6PV4KomvaL4v2rSDqOanDHPxN_Bk9fRGBidCFpmbl5-11B1AtMf_2na9HO1Cr1OXR7xA');"></div>
+<div class="absolute top-2 right-2 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400 fill-1">star</span> 8.1
+                                </div>
+</div>
+<div class="p-3">
+<h4 class="font-bold truncate" title="Challengers">Challengers</h4>
+<div class="flex justify-between items-center mt-1">
+<span class="text-xs opacity-60">2024</span>
+<button class="text-primary hover:text-red-700">
+<span class="material-symbols-outlined text-lg">bookmark_remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Movie Card 4 -->
+<div class="group relative rounded-lg overflow-hidden bg-white dark:bg-[#2a1515] border border-[#e7d0d1] dark:border-[#3a2020] transition-transform hover:-translate-y-1 duration-300 shadow-sm hover:shadow-md">
+<div class="aspect-[2/3] w-full bg-gray-200 relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transition-transform duration-500 group-hover:scale-110" data-alt="Colorful abstract gradient movie poster" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA7Vy36sKMAoiIjjii0aa1fr04rb9OXi1E0GiZSnY1LtIc04xXk72Q7J4FoYD3V3Ly9wMpTdE6NLYhKSt_0wguRV2yy7IgxLesWXMLV6dnpM_XESrIMX7oFCCRHW0iApvc2NOolYuD7AQ1ot-cSAj2-G_D-_4FOFrGcIWh4oeIS6lm6SyisvoXeA4uhbC0SnVLFFs6Mx5g51ogwMoXFK3qGG5NS6NMsoIg8QEKdTVuslOOnfpGDgst5sb8k8ihWRd_hgXAScckBw7s');"></div>
+</div>
+<div class="p-3">
+<h4 class="font-bold truncate" title="The Fall Guy">The Fall Guy</h4>
+<div class="flex justify-between items-center mt-1">
+<span class="text-xs opacity-60">2024</span>
+<button class="text-primary hover:text-red-700">
+<span class="material-symbols-outlined text-lg">bookmark_remove</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Reviews Section -->
+<div>
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<div class="h-6 w-1 bg-primary rounded-full"></div>
+<h3 class="text-xl font-bold">Recent Reviews</h3>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Review Item 1 -->
+<div class="flex gap-4 p-4 rounded-xl bg-white dark:bg-[#2a1515] border border-[#e7d0d1] dark:border-[#3a2020] shadow-sm">
+<div class="w-16 h-24 flex-shrink-0 bg-gray-300 rounded overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Classic car movie poster thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBguPv42SKFo1dWHbrhSqpO9apkl4H4P6Lf_LU-R5O2AFfWDGypfsd5mIQQ13L0eYMAhzx1eatC1ud6tTN6y9RuG1EsSGUTM6CTf-hJys59dqGRi5UoevcjOEcry32JWe2nBVhnj20Tls772hNoftiAI2wvPVdHr47w-iaT-TE0gHBJIjUNhri4CTz91yZgwXaQB5iiBxjcuosxiG592jzxuVC5k4CHDcNKu2sz96IBJQUx04Gl7onT3blw_FUye7IHfZbyOBzYhe0');"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-lg">Furiosa: A Mad Max Saga</h4>
+<span class="text-xs opacity-50">2 hours ago</span>
+</div>
+<div class="flex items-center gap-1 my-1">
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm">star_half</span>
+</div>
+<span class="text-sm font-bold ml-1">9/10</span>
+</div>
+<p class="text-sm opacity-80 line-clamp-2">A visual masterpiece that expands the lore perfectly. Taylor-Joy is phenomenal in the role...</p>
+</div>
+<div class="flex gap-4 mt-2">
+<button class="text-xs font-semibold hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">thumb_up</span> Like
+                                    </button>
+<button class="text-xs font-semibold hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">comment</span> Reply
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Review Item 2 -->
+<div class="flex gap-4 p-4 rounded-xl bg-white dark:bg-[#2a1515] border border-[#e7d0d1] dark:border-[#3a2020] shadow-sm">
+<div class="w-16 h-24 flex-shrink-0 bg-gray-300 rounded overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Movie poster thumbnail of a foggy city" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfL1DOnTk3pYT52rFzGH47rptxnT-fsX-By0NqF5YPnMjLlR2Pmnmc1lxxBO9h0fD8U0KfjK27CC-TLEExcMYrrQfIPIaS1z5A3K14QPLmFn-oKKTzDZDSLSp8cngpdc2V8HeINYL64JaSDemGZHeKBhJ2rtpHyYkn6Gb5h8NyLA15fXHAx_BT4xuCQ9tVbYqw1GAZHdK3VZfWhI_KKoGb1ekEdYTvQjnPq7MmWxR4bKdPNRfKNiHWAouEOnamBD0v7NmF0XL3_dg');"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-lg">Kingdom of the Planet of the Apes</h4>
+<span class="text-xs opacity-50">Yesterday</span>
+</div>
+<div class="flex items-center gap-1 my-1">
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star_border</span>
+</div>
+<span class="text-sm font-bold ml-1">7/10</span>
+</div>
+<p class="text-sm opacity-80 line-clamp-2">Solid entry, good CGI, but felt a bit dragged in the second act. The ending sets up the future nicely though.</p>
+</div>
+<div class="flex gap-4 mt-2">
+<button class="text-xs font-semibold hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">thumb_up</span> Like
+                                    </button>
+<button class="text-xs font-semibold hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">comment</span> Reply
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar -->
+<div class="flex flex-col gap-8">
+<!-- Favorite Genres -->
+<div class="bg-white dark:bg-[#2a1515] rounded-xl border border-[#e7d0d1] dark:border-[#3a2020] p-5 shadow-sm">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">category</span>
+                        Favorite Genres
+                    </h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-[#f3e7e8] dark:bg-[#1a0b0b] text-xs font-semibold border border-[#e7d0d1] dark:border-[#3a2020]">Sci-Fi</span>
+<span class="px-3 py-1 rounded-full bg-[#f3e7e8] dark:bg-[#1a0b0b] text-xs font-semibold border border-[#e7d0d1] dark:border-[#3a2020]">Thriller</span>
+<span class="px-3 py-1 rounded-full bg-[#f3e7e8] dark:bg-[#1a0b0b] text-xs font-semibold border border-[#e7d0d1] dark:border-[#3a2020]">Drama</span>
+<span class="px-3 py-1 rounded-full bg-[#f3e7e8] dark:bg-[#1a0b0b] text-xs font-semibold border border-[#e7d0d1] dark:border-[#3a2020]">Action</span>
+<span class="px-3 py-1 rounded-full bg-[#f3e7e8] dark:bg-[#1a0b0b] text-xs font-semibold border border-[#e7d0d1] dark:border-[#3a2020]">Indie</span>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="bg-white dark:bg-[#2a1515] rounded-xl border border-[#e7d0d1] dark:border-[#3a2020] p-5 shadow-sm">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bolt</span>
+                        Quick Actions
+                    </h3>
+<div class="flex flex-col gap-2">
+<button class="w-full text-left px-3 py-2 rounded-lg hover:bg-[#f3e7e8] dark:hover:bg-[#1a0b0b] text-sm font-medium transition-colors flex items-center justify-between group">
+<span>Create a List</span>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary">arrow_forward</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg hover:bg-[#f3e7e8] dark:hover:bg-[#1a0b0b] text-sm font-medium transition-colors flex items-center justify-between group">
+<span>Import Ratings</span>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary">arrow_forward</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg hover:bg-[#f3e7e8] dark:hover:bg-[#1a0b0b] text-sm font-medium transition-colors flex items-center justify-between group">
+<span>Check-ins</span>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Recommendation Widget -->
+<div class="bg-gradient-to-br from-primary/10 to-transparent rounded-xl border border-primary/20 p-5">
+<h3 class="font-bold mb-2 text-primary">Recommended for You</h3>
+<p class="text-xs opacity-70 mb-4">Based on your recent rating of <strong>Dune: Part Two</strong>.</p>
+<div class="flex gap-3 items-center group cursor-pointer">
+<div class="w-12 h-16 bg-gray-300 rounded overflow-hidden shrink-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="Space themed movie thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBeBCAQkeDpizeN-ck5nT4mJL50h51L3gs0iGLL41SCz-Ee5Rv1ivaXrBDBLh5RsZ4pjkbjXni5ut9jLomu2THcL28adqdDtudLdUTIdW_2GnCFIgBIoMaNxpGMd7r5IfXzpvRpwm3Gwpn0gCL96u75FMU6N03nQR25r8J0grw3KKui6li1NYYEL_ltUEQ1Xcehf6fTKv1vdZtN-A-mTgzLQzB6GuSLV1XVeUrSXk_o-bFnWb881gbxpOExoL6pzehFTe8e9afxRqM');"></div>
+</div>
+<div class="min-w-0">
+<h4 class="font-bold text-sm truncate group-hover:text-primary transition-colors">Blade Runner 2049</h4>
+<p class="text-xs opacity-60">2017 • 8.0</p>
+</div>
+<div class="ml-auto">
+<span class="material-symbols-outlined text-primary">add_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto py-8 border-t border-[#e7d0d1] dark:border-[#3a2020] bg-background-light dark:bg-background-dark">
+<div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm opacity-60">
+<p>© 2024 MovieDB. All rights reserved.</p>
+<div class="flex justify-center gap-4 mt-2">
+<a class="hover:underline" href="#">Privacy Policy</a>
+<a class="hover:underline" href="#">Terms of Service</a>
+<a class="hover:underline" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</body></html>

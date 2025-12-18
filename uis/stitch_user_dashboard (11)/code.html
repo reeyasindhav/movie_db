@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IMDb Inspired Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ea2a33",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#121212", 
+                        "surface-dark": "#1f1f1f",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#1b0e0e] dark:text-[#fcf8f8] font-display overflow-x-hidden transition-colors duration-200">
+<div class="flex flex-col min-h-screen">
+<!-- Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-surface-light dark:bg-[#1a1a1a] border-b border-[#e5e5e5] dark:border-[#333333]">
+<div class="max-w-[1280px] mx-auto px-4 lg:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Logo & Menu -->
+<div class="flex items-center gap-4 shrink-0">
+<a class="bg-primary text-white px-3 py-1 rounded font-black text-xl tracking-tighter leading-none" href="#">IMDb</a>
+<button class="hidden md:flex items-center gap-1 text-sm font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10 px-2 py-1 rounded transition">
+<span class="material-symbols-outlined">menu</span>
+                        Menu
+                    </button>
+</div>
+<!-- Search Bar -->
+<div class="flex-1 max-w-2xl mx-4">
+<div class="relative flex items-center w-full group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-500">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border-none rounded-lg leading-5 bg-gray-100 dark:bg-white/10 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm" placeholder="Search IMDb..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center border-l border-gray-300 dark:border-gray-600 pl-3">
+<span class="text-xs font-bold text-gray-500 dark:text-gray-400 cursor-pointer">All</span>
+<span class="material-symbols-outlined text-gray-500 text-sm ml-1">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<!-- User Actions -->
+<div class="flex items-center gap-4 shrink-0">
+<a class="hidden lg:block text-sm font-bold text-gray-700 dark:text-gray-200 hover:text-primary" href="#">IMDb<span class="text-primary">Pro</span></a>
+<div class="h-6 w-[1px] bg-gray-300 dark:bg-gray-700 hidden lg:block"></div>
+<a class="flex items-center gap-1 text-sm font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10 px-2 py-1 rounded transition" href="#">
+<span class="material-symbols-outlined fill-current">bookmarks</span>
+<span class="hidden md:inline">Watchlist</span>
+</a>
+<a class="text-sm font-bold text-gray-700 dark:text-gray-200 hover:text-primary" href="#">Sign In</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow">
+<div class="max-w-[1280px] mx-auto px-4 lg:px-8 py-6 flex flex-col gap-10">
+<!-- Hero Section -->
+<section class="relative w-full rounded-xl overflow-hidden shadow-2xl group">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10 pointer-events-none"></div>
+<div class="relative min-h-[500px] md:min-h-[600px] flex items-end p-6 md:p-12 bg-cover bg-center" data-alt="Cinematic shot of a desert landscape at sunset resembling Dune" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAaLGcYmzCExRJjszumKb7EIthzrSpWyak88vPr55-2eAgaop0jRANuP7R7wtiBvXIpCubmz3R_zTdlNpd8u2gBTB_rC2UQAtTcXTztNiAjYKfpG_w9G-cJ3NqB65R9v0ZZ8O7eLLtNGqhicQQgH74W0P0PynHgYfFkOfqmv8gGR3lVJJJX2ZnDK2gZtHhQljmZ4XhoCp-wrtXhhqoGxjuKrB2M8BjwyBw5sCnCW6pxVjsBAlJbQSL9Kao_r3k8KdL9VL-s2EDo23c');">
+<div class="relative z-20 flex flex-col gap-4 max-w-3xl">
+<div class="flex items-center gap-3">
+<span class="bg-primary text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Featured</span>
+<span class="text-gray-300 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-yellow-400 fill-1">star</span> 
+                                    8.8
+                                </span>
+<span class="text-gray-300 text-sm font-medium">2h 46m</span>
+</div>
+<h1 class="text-4xl md:text-6xl font-black text-white leading-tight tracking-tight">
+                                Dune: Part Two
+                            </h1>
+<p class="text-gray-300 text-base md:text-lg line-clamp-2 max-w-2xl">
+                                Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.
+                            </p>
+<div class="flex flex-wrap gap-4 mt-2">
+<button class="bg-primary hover:bg-red-600 text-white font-bold py-3 px-8 rounded-lg flex items-center gap-2 transition transform active:scale-95">
+<span class="material-symbols-outlined fill-1">play_arrow</span>
+                                    Watch Trailer
+                                </button>
+<button class="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white font-bold py-3 px-6 rounded-lg flex items-center gap-2 transition">
+<span class="material-symbols-outlined">add</span>
+                                    Add to Watchlist
+                                </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories / Chips -->
+<section class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<button class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary text-sm font-semibold transition group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition">movie</span>
+                        Movies
+                    </button>
+<button class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary text-sm font-semibold transition group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition">tv</span>
+                        TV Shows
+                    </button>
+<button class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary text-sm font-semibold transition group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition">person</span>
+                        Celebs
+                    </button>
+<button class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary text-sm font-semibold transition group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition">emoji_events</span>
+                        Awards
+                    </button>
+</section>
+<!-- What to Watch Section -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-1 h-8 bg-primary rounded-full"></div>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Top Picks</h2>
+<span class="material-symbols-outlined text-gray-400 text-2xl">chevron_right</span>
+</div>
+<a class="text-sm font-bold text-primary hover:underline" href="#">See all</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<!-- Movie Card 1 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition group border border-gray-200 dark:border-gray-800">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img alt="Abstract movie poster with dark moody lighting" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" data-alt="Dark moody movie poster abstract" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAJGenGIi1JuPa_aWclQ0oMnl1jtzrXmXa-cAKdRm0UQHd6kNJeZ7vNuqUnyRSbjJiHiqHf21dkiabeM33AawFfdnJ5v1MhgypMptac304LeU9Ljy37SKR5l-OYqzQ1cNTAUmDsFlqhHYbu5-q5XcE6JznqwZb3LdpB5UJYtmJjDQluggYj9Hx775d527IvfJLYsNlZl66tIqO0QhJQDaH_0PRnQj3JmJ0_x0H9wKJkuOSxd3GL7OehfZTfWqA3ERpPviLKd9oglc"/>
+<div class="absolute top-0 left-0 p-2">
+<div class="bg-black/60 backdrop-blur-md text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400 fill-1">star</span> 9.2
+                                    </div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 bg-black/40">
+<span class="material-symbols-outlined text-white text-5xl drop-shadow-lg cursor-pointer">play_circle</span>
+</div>
+</div>
+<div class="p-3">
+<h3 class="font-bold text-sm text-gray-900 dark:text-white truncate">The Dark Knight</h3>
+<div class="flex items-center justify-between mt-2">
+<button class="text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">add</span> Watchlist
+                                    </button>
+<button class="text-gray-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Movie Card 2 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition group border border-gray-200 dark:border-gray-800">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img alt="Cinematic shot of a protagonist looking at a city" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" data-alt="Cinematic movie scene protagonist city" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhY8kF5KYX4yxjxSK_JRAVGwGNBZpTVvwaM9VRcrrtW_fci2PZHn0V_Z47rTrm_gAdzWsS6TdTV7BvywEqyFTLhOsXqS0qHphu3IXvEhykgg6IPqhhZud6SH00hYEkvLYT5n5JR0eFVrgr9cd0PRp6QWF91w9sRP2MnVYF2u2USRqjV9_2k3aA6YmubUkRp4570efSkmvs5NuYPUFINLHOTyfxZezY2PHY1GjSYHeLS_idk5vNGBzIO6UZ1g0VTAC3e_gdWgFQ1O4"/>
+<div class="absolute top-0 left-0 p-2">
+<div class="bg-black/60 backdrop-blur-md text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400 fill-1">star</span> 8.6
+                                    </div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="font-bold text-sm text-gray-900 dark:text-white truncate">Interstellar</h3>
+<div class="flex items-center justify-between mt-2">
+<button class="text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">add</span> Watchlist
+                                    </button>
+<button class="text-gray-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Movie Card 3 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition group border border-gray-200 dark:border-gray-800">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img alt="Sci-fi movie poster with neon lights" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" data-alt="Sci-fi neon movie poster abstract" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDmadRYVtoFb55EbItBZF8hT8GxPEv4pW7SKudhF-Ip5fJtdIpIe_E6BfQzrgYMn13XE6AoM-IL09-gJkJYoOerpRFLk5X_Xn6zRegEXfEBf3uop_3W8t9pnnecK1HCyHgrM_8km5UZjGgr1QSWxvU74kZLnSz0xjLkxfcFSQJYdVXilrJATi_g5KoNN2fLi48pfR4e5k4yqkL794AgNm9rmQFyC2oGOyODUnER3r9O40bV1eIHnJ_brDEMEplfHi8pN_esYtSof0"/>
+<div class="absolute top-0 left-0 p-2">
+<div class="bg-black/60 backdrop-blur-md text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400 fill-1">star</span> 7.9
+                                    </div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="font-bold text-sm text-gray-900 dark:text-white truncate">Blade Runner 2049</h3>
+<div class="flex items-center justify-between mt-2">
+<button class="text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">add</span> Watchlist
+                                    </button>
+<button class="text-gray-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Movie Card 4 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition group border border-gray-200 dark:border-gray-800">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img alt="Action movie scene with car chase" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" data-alt="Action movie car chase scene" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBJcQaRUeBPMAQJOjLTGUUZ4f1iYN4HCYkYiaJgdxoikidaEl2D5jl8CmJ_j_674u4zphDKR8N1ZS0UAjIhqbI1Awh-6prCv6-5WS2VROxuthkcGsphjm0zdpHPMe7IVCBGlM4Nl9qMzFNhrlh8TLfutpcOUEooxJfQgWbRvN-q3SsiIC1hlz9JBU6GyieJ38WQZDINlGTBgXsM93qR9NnSkR63x-hg-xNte0SG8lC6KFk3XQsTi4BNM50eFkS_p0sO2z_N23D5Bw"/>
+<div class="absolute top-0 left-0 p-2">
+<div class="bg-black/60 backdrop-blur-md text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400 fill-1">star</span> 8.1
+                                    </div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="font-bold text-sm text-gray-900 dark:text-white truncate">Mad Max: Fury Road</h3>
+<div class="flex items-center justify-between mt-2">
+<button class="text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">add</span> Watchlist
+                                    </button>
+<button class="text-gray-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Movie Card 5 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition group border border-gray-200 dark:border-gray-800 hidden lg:block">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img alt="Dramatic black and white portrait" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" data-alt="Dramatic portrait movie poster" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA492GEeGhI1KVRNa27MrH22dUqoeuzoiHXp7YnH-TnCPWqvQ7FBjeKzZUY1WLdzGt2L3R_sB43ciMtWurmQQ45Xj1wj3l_7u5mkdeIkQTxpAuQ3qUTOqNqMUTN7x5PTAvoD7xVtfG10n8GJZaeVMqUP9cyS1-yPGobmnxaZtsOiG1eAslxUvNCjjSaVbLb3Hkav2ROeSVUzuEypK9OzYG0HGi8Zg4ssuoB2Uc6_YzWc6Yrj8hfYG89obDieRsx9wu7M-rFh0IpPoU"/>
+<div class="absolute top-0 left-0 p-2">
+<div class="bg-black/60 backdrop-blur-md text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400 fill-1">star</span> 9.0
+                                    </div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="font-bold text-sm text-gray-900 dark:text-white truncate">Schindler's List</h3>
+<div class="flex items-center justify-between mt-2">
+<button class="text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">add</span> Watchlist
+                                    </button>
+<button class="text-gray-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Movie Card 6 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition group border border-gray-200 dark:border-gray-800 hidden lg:block">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img alt="Classic film projector showing movie" class="object-cover w-full h-full group-hover:scale-105 transition duration-500" data-alt="Classic cinema projector abstract" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW96-oz5v0NgAJr716vyDwXSyiYcgFts4JvBnumxZ4SeLMSoRfX4MosM9GBJE1xg1VzNyYhCZU8foAnpKCRQrXX4f5lsoq8t-oVvTMi2BJEu3xH_f43gNvsbIY0g1GCzEjQvdodwzMe481ikhI6N-__I47KoFlqhKRVtAqRK5cQtr2qkHXvk7sQAF1Dcri5qTyJ9Sb9wagiagcdd12gKFB6zLXk7xBcSgz1X7LH5ArkaILNSHUFzIm-y9QChL2MyBMoy_V_52-49M"/>
+<div class="absolute top-0 left-0 p-2">
+<div class="bg-black/60 backdrop-blur-md text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-400 fill-1">star</span> 8.9
+                                    </div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="font-bold text-sm text-gray-900 dark:text-white truncate">Pulp Fiction</h3>
+<div class="flex items-center justify-between mt-2">
+<button class="text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">add</span> Watchlist
+                                    </button>
+<button class="text-gray-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Shorts/Trailers Grid -->
+<section class="mt-8">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-1 h-8 bg-primary rounded-full"></div>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Latest Trailers</h2>
+<span class="material-symbols-outlined text-gray-400 text-2xl">chevron_right</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Trailer Item 1 -->
+<div class="flex flex-col gap-3 group cursor-pointer">
+<div class="relative rounded-lg overflow-hidden aspect-video">
+<img alt="Futuristic city skyline from movie scene" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" data-alt="Futuristic movie scene trailer thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArhEInFxI8e6m0gMDOF8PXDcDtHMmMUhf6Qhy6ygDH4ms_Uw5XQ6G02xisFSLjB9lrT0mEXD-K0kikes7qL9O9aW3W9Q9P5U8GlsCxBR8uAFJ_mQEjaSeSFBUXmHVP7JtgSxsADQ9QuWxFADte5zrZjUJHI7TWBNFIv0wyNVOF0jfy-bpbXyI3I5lSL5djl-XaXQzXN503gVfUCOmm5fsrSlamCSvIjlcEteqMcpIMG0q7G5abe1HhncWKzBdEu9-znjgPynx_WH4"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition flex items-center justify-center">
+<div class="w-12 h-12 rounded-full border-2 border-white flex items-center justify-center bg-black/40 backdrop-blur-sm group-hover:bg-primary group-hover:border-primary transition duration-300">
+<span class="material-symbols-outlined text-white text-3xl fill-1">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 left-2">
+<span class="text-white text-xs font-bold bg-black/70 px-2 py-1 rounded">2:14</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="size-10 shrink-0 rounded-full bg-gray-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Poster thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZL5TgV2rAEtih-urHAQu4k8fnYR53k0jrA0TjoxmCpg6hASlsJx9CY9BAzjsN-_UHAOGGAg42gsBY2tTes5anz4XVu6kb_iLv5DQKeOre4dpwdFpTPFvYweOvHRhj4pB7FHukZqogEpteXqikCFuBEdMPX9d9NDv3uLMvzlEEnfyIWzL2lgN3DwmKefDR-vRY-1nqeXIGRvdT4hShI7200raEl06Ip-NXTfyKB8giW3-5iyFKvqtPuHwM-xbgjB_Aw_cBP0ZLLyg"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-base font-bold text-gray-900 dark:text-white group-hover:underline">Kingdom of the Planet of the Apes</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Official Trailer</p>
+</div>
+</div>
+</div>
+<!-- Trailer Item 2 -->
+<div class="flex flex-col gap-3 group cursor-pointer">
+<div class="relative rounded-lg overflow-hidden aspect-video">
+<img alt="Moody dark forest scene from trailer" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" data-alt="Dark forest movie trailer thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8TLlUyifiBolgVYNsKH1XQesi1cHjG1YPPfDlH-JV9-cMHmyjBODnpU399TmnF75el-iTcmnXlB_I-js30pI5s0X3ZRkhHozontRjxtXC0MiY8-EbYb5hRrz70Kj6FYJNk8a7OUZotBOBbjAv0Q4nvq5ifV2-XF_sIRMHc0zdEMOaUim4WyhJJ4CH6tZH8I1B95Nxec8YsZzaUi4J2kGbsilpBKwK7hTAkHvPLJelre9fVqmmUELQkxgwU9YIb1qbcmsjgrbC1zA"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition flex items-center justify-center">
+<div class="w-12 h-12 rounded-full border-2 border-white flex items-center justify-center bg-black/40 backdrop-blur-sm group-hover:bg-primary group-hover:border-primary transition duration-300">
+<span class="material-symbols-outlined text-white text-3xl fill-1">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 left-2">
+<span class="text-white text-xs font-bold bg-black/70 px-2 py-1 rounded">1:56</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="size-10 shrink-0 rounded-full bg-gray-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Poster thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDku-aVKjGdg8q8NxZd-4XhIwqEtCPpZi4JAKbKsdt4D2vnVOZpv6gddYJRKUa3Pp9h71zWrxUHwXxzh1ePR1pB7HU9Rm9D06YtF-U0jUB3-ZqQIXwiQZWFDSjVMHhDVZbKbpvjriHseCQn_PjY2YH8kg94eOB9xsuSPyIpCpo736tKnriAlWMGiuG420PeuI6xfiZaAeFHoMf-dQ6avUfzhrcMVhFDEv1VbdaWHZMvBeGgA6t7p2ruoeqOo92vTfS8WPvZn7swGzE"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-base font-bold text-gray-900 dark:text-white group-hover:underline">The Fall Guy</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Teaser Trailer</p>
+</div>
+</div>
+</div>
+<!-- Trailer Item 3 -->
+<div class="flex flex-col gap-3 group cursor-pointer">
+<div class="relative rounded-lg overflow-hidden aspect-video">
+<img alt="High energy concert scene from biopic" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" data-alt="Concert scene trailer thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJETVlbMTFPD46fZroBYXoK9pHk57FWQNFuZ-qR8BXYSHqUA708CQJReeGQA_5uek5jSDqqd-nM-ZU1P8t5IM3TkvWB65g7Az5zWLXVkDSLi3RtFGL9ntIbndOWMAJf1j9RCRRCErUVvnZv6kFJOMC0dMlh60qCX1GWxlDgvkYyYSqD5K1unx3uD1i35YF0tJKvt3xs8hJt5rq82uMASvKKsdEfrOpJOjxIrvYxZ1nKja1ZWi3rZcnt1SO7D0UuFBQK_hMdUIzNCQ"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition flex items-center justify-center">
+<div class="w-12 h-12 rounded-full border-2 border-white flex items-center justify-center bg-black/40 backdrop-blur-sm group-hover:bg-primary group-hover:border-primary transition duration-300">
+<span class="material-symbols-outlined text-white text-3xl fill-1">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 left-2">
+<span class="text-white text-xs font-bold bg-black/70 px-2 py-1 rounded">2:45</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="size-10 shrink-0 rounded-full bg-gray-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Poster thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_Y6sLB5Wmt4_SNTjY_2a5r3QH5Ruw1Qin0kSrK0R33L-NqG3Mxsrf5VjlaX5TpB-VXf2m9T53d2AHr1YQZsGWOztNVb0U0yLBvg1o8ZtuvZhkVM-jJWCJCH0Hzh9Ig5mBJDBkxpYL3fpplLEPL3IsxcHy3aZDvupjb2u36TMcwhrbrAPlY9FvPGMqK_JgUm68EnQ_sGQvccW5zIk6ZWe9eCMtb47uNgAPHiEaHuStkznHmkllo6UWXYm5hSqvJWDSy2pccbvWyFY"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-base font-bold text-gray-900 dark:text-white group-hover:underline">Back to Black</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Official Trailer 2</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Born Today Section -->
+<section class="mt-8 mb-12">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-1 h-8 bg-primary rounded-full"></div>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Born Today</h2>
+<span class="text-gray-500 dark:text-gray-400 text-sm mt-1">People born on October 24</span>
+<span class="material-symbols-outlined text-gray-400 text-2xl">chevron_right</span>
+</div>
+</div>
+<div class="flex gap-8 overflow-x-auto no-scrollbar pb-4">
+<div class="flex flex-col items-center gap-2 group shrink-0 cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary transition p-1">
+<img alt="Portrait of actress" class="w-full h-full object-cover rounded-full" data-alt="Actress portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9m3aEio68yOSJdfqjpz_ChEKHsxalDWnwVEdKf8Oky-BIOMDa9_fVQbZL-ZzzFPsqDzTxwa1OC92oAN1BifATW9k3vrGGGdI-U03QhLi5BjhQZJp3SJ3WqGn58HGj_KfySJQWRElAMDLXI5TilQbjj7hUJgvZf4bxmENd8VerVdFALq7x2iBZGTz8_CgGFUl3QvFqVPwiZQP9C-JR07UuDWvm-SzJJZezcjn_M7zZeW1U43p02sc5o9jrfnE-EMC5ZvGu5ICYL0U"/>
+</div>
+<span class="font-bold text-sm text-gray-900 dark:text-gray-200 group-hover:text-primary transition text-center">Emilia Clarke</span>
+<span class="text-xs text-gray-500">37</span>
+</div>
+<div class="flex flex-col items-center gap-2 group shrink-0 cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary transition p-1">
+<img alt="Portrait of actor" class="w-full h-full object-cover rounded-full" data-alt="Actor portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJqIEl3twCK7kF0cAHsctWF8uOklJDQ5KDa1-IsBB6FXSEtCxOJNBFzysRnXDAwm3whwJOY9N8LJcHfX4bVRtf2BHKKYghZbLUDwo7ICskX-TMOBklRbvQ7cqCjZDnFj2hSXVkKT_eY26T93fZ-HQk-AaXHRQYfTLe2HA-bnJxtT04lmSFW6y-II0derap8J-sBKQ4lMNLl2VWJO1KlMZMPvuTyO1Y5BvBQNGsAiZXYmu8jMZlVQSKWwk9BvxpaeV4in4Ii0mJ23c"/>
+</div>
+<span class="font-bold text-sm text-gray-900 dark:text-gray-200 group-hover:text-primary transition text-center">Ryan Reynolds</span>
+<span class="text-xs text-gray-500">47</span>
+</div>
+<div class="flex flex-col items-center gap-2 group shrink-0 cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary transition p-1">
+<img alt="Portrait of director" class="w-full h-full object-cover rounded-full" data-alt="Director portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3BXpJrFDWuTmfA7LJQqHlMQU6kNKEJZOgUGXaddv6DTZHsNLa2o3KLpSE6P37fIn5qXaGHCY_xZJQUOhidNUo6QYO4A69gphVKs_P7vX0xpS56TolHoM7KhOMhBZdPkgQ1_nvEhm85Ss-st2Zq6v4VXE8PhWK5AI53JUNZDA9nlSzcjHmSURmuDSbpbLrjMzLl0GPvjZfRaud7DZ8HY2ALarg1wK4qqwp6ATZTk9ueLb-m_vRKmbX3WzFyk8qcEPPxu_FlJfOcKo"/>
+</div>
+<span class="font-bold text-sm text-gray-900 dark:text-gray-200 group-hover:text-primary transition text-center">Drake</span>
+<span class="text-xs text-gray-500">37</span>
+</div>
+<div class="flex flex-col items-center gap-2 group shrink-0 cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary transition p-1">
+<img alt="Portrait of producer" class="w-full h-full object-cover rounded-full" data-alt="Producer portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9B6Lye_IICXLNB3sfFC-xxt1W3GNZPfEM1nirh0iWmzfv4AEzIoX_tkSvZHiWOwXSWJv4kjioL2OO6rpW4U9waKaog_jcf0jdXh5eMIsTTYid8mrcV37Ivls3YAfkcUJVurz4pRqI6Kl1n4U2tFm1Y7TDueKWevFvJq8BSlxfIh9gL1iT-ke1rmKO36_8YEen06TiGEzsHTxmMJGKmWmRy_q9XdQxx0Dh69RJArIf0B-yEGZ1y3_3Yp2OQ0w4gPTbsasZ4z49eRg"/>
+</div>
+<span class="font-bold text-sm text-gray-900 dark:text-gray-200 group-hover:text-primary transition text-center">Kevin Kline</span>
+<span class="text-xs text-gray-500">76</span>
+</div>
+<div class="flex flex-col items-center gap-2 group shrink-0 cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary transition p-1">
+<img alt="Portrait of actress" class="w-full h-full object-cover rounded-full" data-alt="Actress portrait 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWmF4syodkigWCaam0Q-udM8C2YgbcBgjhwLR5sa1kzoiAMyyfc4Z-DBeHj3PrkiIFi43nRVOIgqAFeSBXnjOKwGVIjG-t9uY5Lb9cqvTFBdWdLySjimeMHHCC0iXUgvyKrgPzILQwIshgLoU8i0Ik06Xz9VZO590rJPsJt4AhWomT8T_-eDcFmRZd5JQIK9ZVpNgfUx6O09Zm_XDUUuJv1G-6DdAFiiFPmYq3RDOF6Cd8taOFOXSMsriltNadn8DFsENEEU5RZgc"/>
+</div>
+<span class="font-bold text-sm text-gray-900 dark:text-gray-200 group-hover:text-primary transition text-center">Katie McGrath</span>
+<span class="text-xs text-gray-500">40</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-light dark:bg-[#151515] border-t border-[#e5e5e5] dark:border-[#333333] py-10 mt-auto">
+<div class="max-w-[960px] mx-auto px-4 flex flex-col items-center gap-6">
+<button class="bg-primary hover:bg-red-600 text-white font-bold py-2 px-6 rounded text-sm transition">
+                    Sign in for more access
+                </button>
+<div class="flex flex-wrap justify-center gap-6 text-sm font-bold text-gray-700 dark:text-gray-200">
+<a class="hover:underline hover:text-primary" href="#">Get the IMDb App</a>
+<a class="hover:underline hover:text-primary" href="#">Help</a>
+<a class="hover:underline hover:text-primary" href="#">Site Index</a>
+<a class="hover:underline hover:text-primary" href="#">IMDbPro</a>
+<a class="hover:underline hover:text-primary" href="#">Box Office Mojo</a>
+<a class="hover:underline hover:text-primary" href="#">License IMDb Data</a>
+</div>
+<div class="text-xs text-gray-500 dark:text-gray-400 text-center flex flex-col gap-2">
+<p>an <span class="font-bold">Amazon</span> company</p>
+<p>© 1990-2023 by IMDb.com, Inc.</p>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
